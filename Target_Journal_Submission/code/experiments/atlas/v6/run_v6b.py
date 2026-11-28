@@ -31,7 +31,7 @@ def fit(args):
     if mode == "balanced":
         key = pd.Series(list(zip(Mt.country.values[tr], ytr))); w = 1.0 / key.map(key.value_counts()).values; w = w * len(w) / w.sum()
     else: w = None
-    m = LogisticRegression(penalty="l1", C=0.03, solver="liblinear", class_weight="balanced", max_iter=2000).fit(Xtr[:, keep], ytr, sample_weight=w)
+    m = LogisticRegression(penalty="l1", C=0.03, solver="liblinear", class_weight="balanced", max_iter=2000, random_state=0).fit(Xtr[:, keep], ytr, sample_weight=w)
     te = ~tr; d = m.decision_function(X[te][:, keep])
     return s, mode, np.where(te)[0], d
 if __name__ == "__main__":

@@ -1,0 +1,31 @@
+{
+ "all": {
+  "pairs": 978,
+  "observed_out": 0.6983640081799591,
+  "expected_null_with_cutoff_error": 0.24944691950868136,
+  "observed_out_centred": 0.6267893660531697,
+  "expected_centred": 0.18171382437620873
+ },
+ "auroc_ge_065": {
+  "pairs": 558,
+  "observed_out": 0.6487455197132617,
+  "expected_null_with_cutoff_error": 0.24358177421030652,
+  "observed_out_centred": 0.5913978494623656,
+  "expected_centred": 0.1238052486949844
+ },
+ "trained_on_ge3_cohorts": {
+  "pairs": 342,
+  "observed_out": 0.7222222222222222,
+  "expected_null_with_cutoff_error": 0.18964203909980984,
+  "observed_out_centred": 0.6871345029239766,
+  "expected_centred": 0.2502793097359465
+ },
+ "auroc_ge_065_and_ge3_cohorts": {
+  "pairs": 134,
+  "observed_out": 0.6343283582089553,
+  "expected_null_with_cutoff_error": 0.2118788925572236,
+  "observed_out_centred": 0.6940298507462687,
+  "expected_centred": 0.18186432261365146
+ },
+ "classifiers_ge3_cohorts": 10
+}

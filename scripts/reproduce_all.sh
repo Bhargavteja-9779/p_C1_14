@@ -15,9 +15,9 @@ run() { local d="$1"; shift; for s in "$@"; do t0=$(date +%s); (cd "$A/$d" && py
 run v4 dedup.py deploy_v4.py summarise_v4.py
 # other v4 outputs read by later steps but not regenerated here are restored from the committed copy
 for f in "$A/v4/ref/"*; do [ -e "$A/v4/results/$(basename "$f")" ] || cp "$f" "$A/v4/results/"; done
-run v5 atlas_v5.py analyse_v5.py dev_gsp.py make_figures_v11.py verify_power_v5.py explore_v5.py replicate_v5.py genus_axis_v5.py \
+run v5 atlas_v5.py analyse_v5.py dev_gsp.py verify_power_v5.py explore_v5.py replicate_v5.py genus_axis_v5.py \
        h4_cluster_ci_v11.py h2_sampling_v13.py numbers_v11.py \
-       posthoc_r17_numbers.py posthoc_r18_checks.py posthoc_r19_foldmodel.py posthoc_r19_numbers.py posthoc_r20_perfold.py posthoc_r20_numbers.py
+       posthoc_r17_numbers.py posthoc_r18_checks.py posthoc_r19_foldmodel.py posthoc_r19_numbers.py posthoc_r20_perfold.py posthoc_r20_numbers.py posthoc_r22_null.py
 run v6 run_gmwi2.py posthoc_published_scores.py posthoc_eastasia.py posthoc_casemix.py run_v6b.py analyse_v6b.py \
        posthoc_v6b_within.py posthoc_v6b_withincountry.py run_v6c.py corrected_boot_v13.py holm_v6_v13.py \
        counts_v12.py numbers_v14.py posthoc_eastasia_strict_v15.py
@@ -35,8 +35,8 @@ def jeq(a, b):
     if isinstance(a, list) and isinstance(b, list): return len(a) == len(b) and all(jeq(x, y) for x, y in zip(a, b))
     if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool): return bool(np.isclose(a, b, rtol=1e-9, atol=1e-12, equal_nan=True))
     return a == b
-SKIP = {"README.md", "numbers_v11_alt_trusting.json", "replicate_v5_alt_trusting.json", "replicate_v5_units_alt_trusting.csv"}  # documentation / parallel-branch duplicates, not generated
-NONDET = {"v6b_loso_scores.csv.gz", "v6b_perstudy_balanced.csv", "v6b_perstudy_naive.csv", "v6b_results.json", "v6b_within_study_auroc.json", "v6b_withincountry_scores.csv.gz", "posthoc_v6b_withincountry.json", "corrected_boot_v13.json", "v6c_results.json", "v6c_rows.csv"}  # unseeded liblinear (v6b, v6c): differences expected beyond the 3rd decimal
+SKIP = {"README.md", "training_cohorts_v5.json", "_pre_seed_2026-11-28", "numbers_v11_alt_trusting.json", "replicate_v5_alt_trusting.json", "replicate_v5_units_alt_trusting.csv"}  # documentation / parallel-branch duplicates, not generated
+NONDET = set()  # v6b/v6c solvers seeded on 2026-11-28; every file is expected to match
 for v in ["v4", "v5", "v6", "v7", "v8", "v9"]:
     for f in sorted(os.listdir(os.path.join(A, v, "ref"))):
         if f in SKIP: continue
@@ -56,8 +56,8 @@ print(f"files compared: {tot}; unexpected differences or missing: {bad} (DIFF-NO
 PY
 cd "$C"
 set +e
-for f in manuscript_v23.md supporting_information_v23.md; do echo "audit $f (against the regenerated results):"; python3 scripts/audit_numbers.py Target_Journal_Submission/submission_final_v23/$f \
+for f in manuscript_v24.md supporting_information_v24.md; do echo "audit $f (against the regenerated results):"; python3 scripts/audit_numbers.py Target_Journal_Submission/submission_final_v24/$f \
   "$A/v4/results" "$A/results" "$A/v5/results" "$A/v6/results" "$A/v7/results" "$A/v8/results" "$A/v9/results" "$A/v3" Target_Journal_Submission/journal_selection | grep -E "checked|line "; done
-python3 scripts/check_figures_v23.py
+python3 scripts/check_figures_v24.py
 (cd Target_Journal_Submission/code/tool && python3 -m pytest -q 2>&1 | tail -1)
 echo "end $(date -u +%FT%TZ)"

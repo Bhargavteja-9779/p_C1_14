@@ -336,13 +336,13 @@ Post hoc: within-study AUROC (cases vs controls of the same study, 24 studies) f
 
 | Hypothesis | Criterion | Result | Verdict |
 |---|---|---|---|
-| C1 heterogeneity | mean τ lower when balanced | 0.92 → 0.78 (difference −0.14; corrected population-clustered 95% CI −0.22 to −0.01) | uninterpretable: the implementation deviated from the plan (S6.6) |
-| C2 calibration | share of populations outside 0.05–0.15 lower | 0.66 → 0.82 | falsified |
-| C3 discrimination | AUROC drop ≤ 0.03 | 0.656 → 0.623 (−0.033) | falsified |
+| C1 heterogeneity | mean τ lower when balanced | 0.92 → 0.76 (difference −0.16; corrected population-clustered 95% CI −0.24 to −0.02) | uninterpretable: the implementation deviated from the plan (S6.6) |
+| C2 calibration | share of populations outside 0.05–0.15 lower | 0.66 → 0.81 | falsified |
+| C3 discrimination | AUROC drop ≤ 0.03 | 0.656 → 0.625 (−0.032) | falsified |
 
 On the FPR scale, balancing did not reduce heterogeneity: the median absolute deviation of per-population FPR fell in 2 of
-5 tests (mean 0.093 → 0.110), and the mean absolute error from 0.10 rose (0.150 → 0.249) because balancing moved FPR levels
-away from target (median CRC 0.04 → 0.33; T2D 0.12 → 0.54). A lower logit-scale τ is expected when FPRs move from near 0
+5 tests (mean 0.093 → 0.106), and the mean absolute error from 0.10 rose (0.150 → 0.242) because balancing moved FPR levels
+away from target (median CRC 0.04 → 0.32; T2D 0.12 → 0.52). A lower logit-scale τ is expected when FPRs move from near 0
 towards 0.5, so C1 is not evidence of more uniform FPRs. The v6c weighting also differs from v6b (it gives each country
 equal total weight as well as balancing labels within country). We therefore do not claim that balancing generalises to the
 disease classifiers. Code: `experiments/atlas/v6/run_v6c.py`; corrections: `corrected_boot_v13.py`.
@@ -358,9 +358,10 @@ run_v6c.py's weights() first gives each country × label cell equal weight and t
 count, so a few samples from small countries dominate (e.g. five Canadian samples carry most of the CRC training weight).
 This does not match protocol_v6c.md; the v6c balanced arm is uninterpretable and is not used in the main text.
 In the within-country variant, countries with only one label (e.g. NLD, ISR) keep their original weight.
-Note: run_v6b.py uses the same unseeded solver; a fresh-clone rerun changed its outputs only from the fourth decimal
-on (no reported number changes). Note: rerunning run_v6c.py gives slightly different numbers (τ difference −0.147 vs −0.143) because liblinear was not
-seeded; the committed result files are the reported ones.
+Note: run_v6b.py first ran with an unseeded solver, and the committed run_v6c.py had been given its seed after its
+results were saved. On 2026-11-28 both were rerun with the solver seeded (random_state = 0) and all v6b/v6c outputs were
+regenerated; v6b numbers changed by less than 0.5% (no reported number changes) and the v6c numbers above are the
+regenerated ones. The earlier files are kept in v6/results/_pre_seed_2026-11-28/.
 
 ### S6.7 Corrections to two cluster bootstraps
 Two cluster bootstraps in the original analysis were wrong and are corrected in `corrected_boot_v13.py` (original result files

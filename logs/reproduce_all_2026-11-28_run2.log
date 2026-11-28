@@ -6,3 +6,9 @@ ran v4/deploy_v4.py (401 s)
 ran v4/summarise_v4.py (8 s)
 ran v5/atlas_v5.py (85 s)
 ran v5/analyse_v5.py (12 s)
+ran v5/dev_gsp.py (318 s)
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-p-C1-14/0ae42cce-6981-5a58-9f18-582fdbfd969d/scratchpad/repro/clone/Target_Journal_Submission/code/experiments/atlas/v5/make_figures_v11.py", line 21, in <module>
+    NPAIR = len(per); NTR = json.load(open(R("training_cohorts_v5.json")))["training_cohorts"]
+                                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user-p-C1-14/0ae42cce-6981-5a58-9f18-582fdbfd969d/scratchpad/repro/clone/Target_Journal_Submission/code/experiments/atlas/v5/results/training_cohorts_v5.json'

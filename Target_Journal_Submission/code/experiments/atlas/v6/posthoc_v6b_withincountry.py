@@ -15,7 +15,7 @@ def fit(s):
     c = pd.Series(Mt.country.fillna("NA").values[tr]); key = c + "|" + pd.Series(ytr).astype(str)
     nc = c.map(c.value_counts()).values; ncl = key.map(key.value_counts()).values; L = c.map(pd.Series(ytr).groupby(c).nunique()).values
     w = nc / (L * ncl); w = w * len(w) / w.sum()
-    m = LogisticRegression(penalty="l1", C=0.03, solver="liblinear", class_weight="balanced", max_iter=2000).fit(Xtr[:, keep], ytr, sample_weight=w)
+    m = LogisticRegression(penalty="l1", C=0.03, solver="liblinear", class_weight="balanced", max_iter=2000, random_state=0).fit(Xtr[:, keep], ytr, sample_weight=w)
     te = ~tr; return np.where(te)[0], m.decision_function(X[te][:, keep])
 if __name__ == "__main__":
     f = os.path.join(OUT, "v6b_withincountry_scores.csv.gz")
