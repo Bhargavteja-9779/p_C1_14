@@ -24,6 +24,8 @@ run v6 run_gmwi2.py posthoc_published_scores.py posthoc_eastasia.py posthoc_case
 run v7 run_gmhi.py posthoc_gmhi_matching.py posthoc_gmhi_names.py posthoc_gmhi_gmwi2_overlap.py posthoc_r16_sensitivity.py
 mkdir -p "$A/v8/ref"; mv "$A/v8/results/"* "$A/v8/ref/"
 run v8 run_v8.py run_v8b.py posthoc_v8_tailshift.py posthoc_v8_numbers.py
+mkdir -p "$A/v9/ref"; mv "$A/v9/results/"* "$A/v9/ref/"
+run v9 run_v9.py
 echo "end runs $(date -u +%FT%TZ)"
 python3 - "$A" <<'PY'
 import os, sys, json, numpy as np, pandas as pd
@@ -35,7 +37,7 @@ def jeq(a, b):
     return a == b
 SKIP = {"README.md", "numbers_v11_alt_trusting.json", "replicate_v5_alt_trusting.json", "replicate_v5_units_alt_trusting.csv"}  # documentation / parallel-branch duplicates, not generated
 NONDET = {"v6b_loso_scores.csv.gz", "v6b_perstudy_balanced.csv", "v6b_perstudy_naive.csv", "v6b_results.json", "v6b_within_study_auroc.json", "v6b_withincountry_scores.csv.gz", "posthoc_v6b_withincountry.json", "corrected_boot_v13.json", "v6c_results.json", "v6c_rows.csv"}  # unseeded liblinear (v6b, v6c): differences expected beyond the 3rd decimal
-for v in ["v4", "v5", "v6", "v7", "v8"]:
+for v in ["v4", "v5", "v6", "v7", "v8", "v9"]:
     for f in sorted(os.listdir(os.path.join(A, v, "ref"))):
         if f in SKIP: continue
         a, b = os.path.join(A, v, "results", f), os.path.join(A, v, "ref", f); tot += 1
@@ -55,7 +57,7 @@ PY
 cd "$C"
 set +e
 for f in manuscript_v23.md supporting_information_v23.md; do echo "audit $f (against the regenerated results):"; python3 scripts/audit_numbers.py Target_Journal_Submission/submission_final_v23/$f \
-  "$A/v4/results" "$A/results" "$A/v5/results" "$A/v6/results" "$A/v7/results" "$A/v8/results" "$A/v3" Target_Journal_Submission/journal_selection | grep -E "checked|line "; done
+  "$A/v4/results" "$A/results" "$A/v5/results" "$A/v6/results" "$A/v7/results" "$A/v8/results" "$A/v9/results" "$A/v3" Target_Journal_Submission/journal_selection | grep -E "checked|line "; done
 python3 scripts/check_figures_v23.py
 (cd Target_Journal_Submission/code/tool && python3 -m pytest -q 2>&1 | tail -1)
 echo "end $(date -u +%FT%TZ)"

@@ -21,10 +21,12 @@ The Letter makes three contributions:
 - **An atlas.** Extending the SIAMCAT benchmark of cut-off transfer between case–control studies, a cross-disease,
   cohort-by-cohort map of the false-positive rate of fixed-cut-off microbiome
   tests in healthy general populations, with heterogeneity statistics and prediction intervals for a new population.
-- **An audit of two released indices.** In its own East Asian training studies, the Gut Microbiome Wellness Index 2
+- **An audit of three released indices.** In its own East Asian training studies, the Gut Microbiome Wellness Index 2
   labelled a median of 64% of healthy people per study as non-healthy, against 12% elsewhere, and a pre-specified audit
   of its predecessor, the Gut Microbiome Health Index, found the same pattern in a second model trained largely on the
-  same studies (67% vs 21%). Retraining the published GMWI2 recipe reproduced
+  same studies (67% vs 21%). A third pre-specified audit, of MHI-A, an index trained on independent US clinical-trial
+  data, found it well calibrated overall (6.9% flagged) but flagging 0% to 55% of healthy people by population, with
+  different populations over-flagged than by GMWI2. Retraining the published GMWI2 recipe reproduced
   the effect and linked it to the geographic make-up of the training data; we state clearly that this is a property of
   the models, not evidence about East Asian microbiomes. GMHI could not be transferred to newer profiles, and on the
   same samples the share flagged rose from 23% to 43% between profiler versions (post hoc).

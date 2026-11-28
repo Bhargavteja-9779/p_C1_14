@@ -88,6 +88,10 @@ Atlas-informed burn-in (plans v8 and v8b, both failed; SI S8):
 ```bash
 cd ../v8 && python run_v8.py && python run_v8b.py && python posthoc_v8_tailshift.py && python posthoc_v8_numbers.py
 ```
+Third released index, MHI-A (plan v9; SI S9):
+```bash
+cd ../v9 && python run_v9.py && python make_fig_mhia_v23.py      # Figure S3
+```
 Run times: not logged (each minutes on CPU). Inputs from Chang et al. 2024 are in `v6/inputs/` (see `SOURCE.md`).
 
 **Known nondeterminism.** `run_v6b.py` and `run_v6c.py` fit L1 logistic regressions with scikit-learn's `liblinear`

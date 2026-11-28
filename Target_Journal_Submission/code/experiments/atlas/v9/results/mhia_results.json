@@ -1,0 +1,112 @@
+{
+ "Q1": {
+  "studies": 59,
+  "samples": 8210,
+  "class_rows_absent_in_study_files": 0,
+  "passed": true
+ },
+ "alpha": 0.06,
+ "alpha_source": "Blount 2022: 94% of PopCol healthy adults above 7.2",
+ "cut": 7.2,
+ "zero_denominator": 111,
+ "zero_both": 0,
+ "strict": {
+  "populations": 36,
+  "people": 6525,
+  "fpr_overall": 0.06881226053639847,
+  "fpr_range": [
+   0.0,
+   0.5495495495495496
+  ],
+  "fpr_median": 0.061147186147186144,
+  "H1": {
+   "pooled": 0.07778720544410808,
+   "tau": 1.0395782492610384,
+   "I2": 0.9160016325580093,
+   "Q_p": 7.636134708758741e-67,
+   "pi_lo": 0.009742028792172988,
+   "pi_hi": 0.41968126496987634,
+   "verdict": "supported"
+  },
+  "H2": {
+   "band": [
+    0.03,
+    0.09
+   ],
+   "out_observed": 0.7222222222222222,
+   "out_count": 26,
+   "below": 11,
+   "above": 15,
+   "out_expected": 0.26440541335358003,
+   "p": 9.390721601950519e-11
+  },
+  "H3": {
+   "n_ea": 8,
+   "n_other": 28,
+   "median_ea": 0.1012034492561357,
+   "median_other": 0.050854700854700854,
+   "p": 0.2232788447020948,
+   "verdict": "not supported"
+  },
+  "secondary_nonwest": {
+   "n_nw": 8,
+   "median_nw": 0.10596092503987241,
+   "median_west": 0.05862193362193362,
+   "p_two_sided": 0.12792571766143956
+  },
+  "secondary_rho_gmwi2": {
+   "pops": 36,
+   "rho": -0.13059989809555556,
+   "p": 0.4477297640605747
+  }
+ },
+ "full": {
+  "populations": 55,
+  "people": 8160,
+  "fpr_overall": 0.075,
+  "fpr_range": [
+   0.0,
+   0.5495495495495496
+  ],
+  "fpr_median": 0.08,
+  "H1": {
+   "pooled": 0.08757701478947924,
+   "tau": 1.0244514645530733,
+   "I2": 0.9057906933986836,
+   "Q_p": 7.203178176591462e-88,
+   "pi_lo": 0.01187010692285894,
+   "pi_hi": 0.4340418272095278,
+   "verdict": "supported"
+  },
+  "H2": {
+   "band": [
+    0.03,
+    0.09
+   ],
+   "out_observed": 0.6909090909090909,
+   "out_count": 38,
+   "below": 14,
+   "above": 24,
+   "out_expected": 0.2933492569328178,
+   "p": 1.3875966673604547e-11
+  },
+  "H3": {
+   "n_ea": 9,
+   "n_other": 46,
+   "median_ea": 0.10404624277456648,
+   "median_other": 0.061147186147186144,
+   "p": 0.24028807127780522,
+   "verdict": "not supported"
+  },
+  "secondary_nonwest": {
+   "n_nw": 11,
+   "median_nw": 0.06060606060606061,
+   "median_west": 0.0809090909090909,
+   "p_two_sided": 0.49401110161399275
+  }
+ },
+ "holm_strict": {
+  "H2": 1.8781443203901038e-10,
+  "H3": 0.2232788447020948
+ }
+}

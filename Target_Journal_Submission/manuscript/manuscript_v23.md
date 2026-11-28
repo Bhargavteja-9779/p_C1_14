@@ -8,7 +8,8 @@
 We scored 28 disease classifiers, each with a cut-off set for an FPR of 10%, in 36 groups of healthy adults. In 70% of
 classifier–population pairs the FPR fell outside 5–15%, against about 15% expected from chance. Two published
 gut-health indices, trained largely on the same studies, labelled a median of 64% (GMWI2) and 67% (GMHI) of healthy
-people in their own East Asian training studies as non-healthy, against 12% and 21% elsewhere. Within a site,
+people in their own East Asian training studies as non-healthy, against 12% and 21% elsewhere; a third index, trained on
+independent data, was calibrated overall but flagged 0% to 55% of healthy people by population. Within a site,
 resetting the cut-off on 100 unlabelled local people cut the FPR error by 62% in retrospective tests.
 
 ---
@@ -67,7 +68,7 @@ scoring the correlation was even positive (ρ = 0.41)†, so better classifiers 
 either: the population explained less of the variance than our pre-stated 20% (S2.1, variance decomposition). Here "population" includes each study's sample handling, which
 we cannot separate from biology.
 
-## TWO RELEASED GUT-HEALTH INDICES MISLABEL HEALTHY EAST ASIAN COHORTS IN THEIR OWN TRAINING DATA
+## RELEASED GUT-HEALTH INDICES MISLABEL HEALTHY POPULATIONS, EACH ITS OWN
 
 To test classifiers that others use, we audited the Gut Microbiome Wellness Index 2 (GMWI2) [20], an L1 logistic
 regression on 95 taxa trained on 8,069 stool metagenomes. For an index, the FPR is the share of healthy people it
@@ -91,11 +92,21 @@ exist under MetaPhlAn3 names, and on the same samples the share flagged rose fro
 (Figure S2B)†. For the same reason, the plan's second part (GMHI on newer profiles) failed its reproducibility gate and is not
 interpreted; S7 gives the history of that decision, which was taken after seeing results.
 
+GMWI2 and GMHI come from one lineage of training data, so we audited a third released index built on independent data,
+under a third pre-specified plan: MHI-A, a ratio of four bacterial classes developed on a US clinical trial of
+recurrent *Clostridioides difficile* infection, with a healthy-like cut-off above 7.2 [23]. Across all 6,525 people it
+flagged 6.9%, close to the 6% its developers report for healthy adults. Yet per population it flagged 0% to 55%, and 26
+of 36 populations fell outside the pre-specified band, against 26% expected by chance (P = 2 × 10⁻¹⁰; Figure S3A). It
+did not over-flag East Asian populations; its highest rates were in rural Madagascar and Cameroon, which GMWI2 almost
+never flagged, and the two indices' population rates were unrelated (ρ = −0.13; Figure S3B)†. An index can thus be well
+calibrated overall and still mislabel particular healthy populations, and which ones depends on the index (S9, MHI-A
+audit).
+
 ## A LIKELY CAUSE: THE GEOGRAPHIC MAKE-UP OF THE TRAINING DATA
 
 Five taxa explained 39% of the net East Asian–other gap in GMWI2 score (Figure 2C)†. Four carry "non-healthy" weights and
 are common in healthy East Asian guts. One is *Bacteroides plebeius*, whose Japanese strains acquired
-seaweed-degrading enzymes from marine bacteria [23]. The fifth, weighted as "healthy", is nearly absent in East Asian
+seaweed-degrading enzymes from marine bacteria [24]. The fifth, weighted as "healthy", is nearly absent in East Asian
 samples. The pathobiont *Klebsiella* is also among the eight taxa shown, so the gap is not only a story of harmless
 commensals.
 
@@ -121,9 +132,9 @@ adding external controls to training did not help (S4, corrections that failed).
 A site that tests mostly healthy people can reset the cut-off without labels. It scores its first 100 tests and uses
 the 91st smallest score as the cut-off for a 10% target; a slightly higher rank allows for some patients among those
 tested (S4, burn-in rules). If later healthy people resemble this burn-in group, the expected FPR is then at most 10%
-by a split-conformal argument [24, 25], and the chance that it exceeds 15% is about 5% (Figure S1A). Prior-shift
-corrections [26] and stricter Neyman–Pearson ranks [27] are close relatives. The rule is not new: medical imaging corrects operating points from unlabelled site data [14], and
-laboratories set reference limits from routine results [28].
+by a split-conformal argument [25, 26], and the chance that it exceeds 15% is about 5% (Figure S1A). Prior-shift
+corrections [27] and stricter Neyman–Pearson ranks [28] are close relatives. The rule is not new: medical imaging corrects operating points from unlabelled site data [14], and
+laboratories set reference limits from routine results [29].
 
 We asked whether it survives a non-random split within a site. In 13 healthy populations of at least 120 people, we set
 the cut-off on 100 people from a non-random part of each population (the first 100 in accession order, or the younger
@@ -155,14 +166,15 @@ The FPR of a gut-microbiome test is a property of the test, the population and t
 set by the upper tail of the local score distribution, which other populations cannot stand in for, and in
 our data a higher AUROC did not mean a more stable FPR. We suggest three changes. Benchmarks should report the FPR at a fixed
 cut-off in each held-out population, with I² and a prediction interval, next to AUROC, as is standard for clinical
-prediction models [29, 30] and as STORMS-style reporting [31] could require. Developers should check the geographic
+prediction models [30, 31] and as STORMS-style reporting [32] could require. Developers should check the geographic
 case mix of their training data, score their cut-off with the model they release, and state the profiler version it
 assumes. Sites should treat a published cut-off as provisional, verify it on local healthy people and, for screening,
-reset it. Processing-bias corrections such as DEBIAS-M and MMUPHin [32, 33] should be judged by the FPR they deliver
+reset it. Processing-bias corrections such as DEBIAS-M and MMUPHin [33, 34] should be judged by the FPR they deliver
 at new sites.
 
 Our study has limits. All profiles came from one pipeline (MetaPhlAn3), our classifiers used fixed settings, and seven
-had an AUROC below 0.6. We did not run DEBIAS-M, MMUPHin or ConQuR [34], or audit other released indices. The GMHI
+had an AUROC below 0.6. We did not run DEBIAS-M, MMUPHin or ConQuR [35]. We audited three released indices;
+MHI-A was designed for post-antibiotic dysbiosis, and HMP was among its validation cohorts. The GMHI
 audit rests on the developers' own, largely shared data. The strict set and the East Asian comparisons were chosen after
 seeing results. All site-level results are retrospective, and the within-site tests used healthy-only groups; a
 prospective deployment is needed.
@@ -170,7 +182,7 @@ prospective deployment is needed.
 ## METHODS
 
 Full methods, analysis plans and deviations, every correction we tried (including those that failed), Supporting
-Figures S1–S2 and Tables S1–S27 are in the Supporting Information.
+Figures S1–S3 and Tables S1–S27 are in the Supporting Information.
 
 - **Data.** MetaPhlAn3 relative abundances of all clades (kingdom to species) from curatedMetagenomicData, release
   2021-03-31 (MetaCardis 2022-10-19). One sample per person. Samples duplicated across studies were removed (119).
@@ -180,6 +192,8 @@ Figures S1–S2 and Tables S1–S27 are in the Supporting Information.
 - **Statistics.** DerSimonian–Laird heterogeneity on logit FPR; crossed random effects for the variance decomposition;
   study-clustered bootstrap for the case-mix analysis; Holm correction within each plan. Test sidedness is stated in S2.
 - **GMHI.** Re-implemented from the developers' released script (plan v7; S7).
+- **MHI-A.** (Bacteroidia + Clostridia) / (Gammaproteobacteria + Bacilli) from MetaPhlAn3 class-level abundances;
+  flagged if ≤ 7.2 (plan v9; S9).
 
 ## ACKNOWLEDGMENTS
 
@@ -241,18 +255,19 @@ online at the journal.
 20. Chang D, Gupta VK, Hur B, et al. Gut Microbiome Wellness Index 2 enhances health status prediction from gut microbiome taxonomic profiles. *Nat Commun*. 2024;15:7447. https://doi.org/10.1038/s41467-024-51651-9
 21. Beghini F, McIver LJ, Blanco-Míguez A, et al. Integrating taxonomic, functional, and strain-level profiling of diverse microbial communities with bioBakery 3. *eLife*. 2021;10:e65088. https://doi.org/10.7554/eLife.65088
 22. Gupta VK, Kim M, Bakshi U, et al. A predictive index for health status using species-level gut microbiome profiling. *Nat Commun*. 2020;11:4635. https://doi.org/10.1038/s41467-020-18476-8
-23. Hehemann JH, Correc G, Barbeyron T, Helbert W, Czjzek M, Michel G. Transfer of carbohydrate-active enzymes from marine bacteria to Japanese gut microbiota. *Nature*. 2010;464:908–912. https://doi.org/10.1038/nature08937
-24. Lei J, G'Sell M, Rinaldo A, Tibshirani RJ, Wasserman L. Distribution-free predictive inference for regression. *J Am Stat Assoc*. 2018;113:1094–1111. https://doi.org/10.1080/01621459.2017.1307116
-25. Bates S, Candès E, Lei L, Romano Y, Sesia M. Testing for outliers with conformal p-values. *Ann Stat*. 2023;51:149–178. https://doi.org/10.1214/22-AOS2244
-26. Saerens M, Latinne P, Decaestecker C. Adjusting the outputs of a classifier to new a priori probabilities: a simple procedure. *Neural Comput*. 2002;14:21–41. https://doi.org/10.1162/089976602753284446
-27. Tong X, Feng Y, Li JJ. Neyman-Pearson classification algorithms and NP receiver operating characteristics. *Sci Adv*. 2018;4:eaao1659. https://doi.org/10.1126/sciadv.aao1659
-28. Ammer T, Schützenmeister A, Prokosch HU, Rauh M, Rank CM, Zierk J. refineR: a novel algorithm for reference interval estimation from real-world data. *Sci Rep*. 2021;11:16023. https://doi.org/10.1038/s41598-021-95301-2
-29. Riley RD, Ensor J, Snell KIE, et al. External validation of clinical prediction models using big datasets from e-health records or IPD meta-analysis: opportunities and challenges. *BMJ*. 2016;353:i3140. https://doi.org/10.1136/bmj.i3140
-30. Debray TPA, Damen JAAG, Snell KIE, et al. A guide to systematic review and meta-analysis of prediction model performance. *BMJ*. 2017;356:i6460. https://doi.org/10.1136/bmj.i6460
-31. Mirzayi C, Renson A, Genomic Standards Consortium, et al. Reporting guidelines for human microbiome research: the STORMS checklist. *Nat Med*. 2021;27:1885–1892. https://doi.org/10.1038/s41591-021-01552-x
-32. Austin GI, Brown Kav A, ElNaggar S, et al. Processing-bias correction with DEBIAS-M improves cross-study generalization of microbiome-based prediction models. *Nat Microbiol*. 2025;10:897–911. https://doi.org/10.1038/s41564-025-01954-4
-33. Ma S, Shungin D, Mallick H, et al. Population structure discovery in meta-analyzed microbial communities and inflammatory bowel disease using MMUPHin. *Genome Biol*. 2022;23:208. https://doi.org/10.1186/s13059-022-02753-4
-34. Ling W, Lu J, Zhao N, et al. Batch effects removal for microbiome data via conditional quantile regression. *Nat Commun*. 2022;13:5418. https://doi.org/10.1038/s41467-022-33071-9
+23. Blount KF, Jones C, Walsh D, Gonzalez C, Shannon WD. Development and validation of a novel microbiome-based biomarker of post-antibiotic dysbiosis and subsequent restoration. *Front Microbiol*. 2022;12:781275. https://doi.org/10.3389/fmicb.2021.781275
+24. Hehemann JH, Correc G, Barbeyron T, Helbert W, Czjzek M, Michel G. Transfer of carbohydrate-active enzymes from marine bacteria to Japanese gut microbiota. *Nature*. 2010;464:908–912. https://doi.org/10.1038/nature08937
+25. Lei J, G'Sell M, Rinaldo A, Tibshirani RJ, Wasserman L. Distribution-free predictive inference for regression. *J Am Stat Assoc*. 2018;113:1094–1111. https://doi.org/10.1080/01621459.2017.1307116
+26. Bates S, Candès E, Lei L, Romano Y, Sesia M. Testing for outliers with conformal p-values. *Ann Stat*. 2023;51:149–178. https://doi.org/10.1214/22-AOS2244
+27. Saerens M, Latinne P, Decaestecker C. Adjusting the outputs of a classifier to new a priori probabilities: a simple procedure. *Neural Comput*. 2002;14:21–41. https://doi.org/10.1162/089976602753284446
+28. Tong X, Feng Y, Li JJ. Neyman-Pearson classification algorithms and NP receiver operating characteristics. *Sci Adv*. 2018;4:eaao1659. https://doi.org/10.1126/sciadv.aao1659
+29. Ammer T, Schützenmeister A, Prokosch HU, Rauh M, Rank CM, Zierk J. refineR: a novel algorithm for reference interval estimation from real-world data. *Sci Rep*. 2021;11:16023. https://doi.org/10.1038/s41598-021-95301-2
+30. Riley RD, Ensor J, Snell KIE, et al. External validation of clinical prediction models using big datasets from e-health records or IPD meta-analysis: opportunities and challenges. *BMJ*. 2016;353:i3140. https://doi.org/10.1136/bmj.i3140
+31. Debray TPA, Damen JAAG, Snell KIE, et al. A guide to systematic review and meta-analysis of prediction model performance. *BMJ*. 2017;356:i6460. https://doi.org/10.1136/bmj.i6460
+32. Mirzayi C, Renson A, Genomic Standards Consortium, et al. Reporting guidelines for human microbiome research: the STORMS checklist. *Nat Med*. 2021;27:1885–1892. https://doi.org/10.1038/s41591-021-01552-x
+33. Austin GI, Brown Kav A, ElNaggar S, et al. Processing-bias correction with DEBIAS-M improves cross-study generalization of microbiome-based prediction models. *Nat Microbiol*. 2025;10:897–911. https://doi.org/10.1038/s41564-025-01954-4
+34. Ma S, Shungin D, Mallick H, et al. Population structure discovery in meta-analyzed microbial communities and inflammatory bowel disease using MMUPHin. *Genome Biol*. 2022;23:208. https://doi.org/10.1186/s13059-022-02753-4
+35. Ling W, Lu J, Zhao N, et al. Batch effects removal for microbiome data via conditional quantile regression. *Nat Commun*. 2022;13:5418. https://doi.org/10.1038/s41467-022-33071-9
 
 ## FIGURE LEGENDS
 
@@ -300,3 +315,10 @@ non-healthy (GMHI < 0) in the developers' own data, per study (21 studies with �
 the developers' script on their profiles); orange, East Asian studies; bars, exact 95% intervals; dashed line, overall
 training rate 0.24. (B) The same samples scored from two profiles (post hoc): share flagged with the developers' MetaPhlAn2 profiles
 against curatedMetagenomicData MetaPhlAn3 profiles, per study (12 studies with ≥ 20 matched healthy samples).
+
+
+**Supporting Figure S3. Audit of a third released index with independent training data, MHI-A (plan v9).** (A) Share
+of healthy people flagged (MHI-A ≤ 7.2) in each of the 36 strict populations; bars, exact 95% intervals; dashed line,
+the developers' 6% reference; shaded, the pre-specified band 3–9%; orange, East Asian; dark, recorded as non-westernised.
+(B) Share flagged by MHI-A against GMWI2 in the same 36 populations (GMWI2 values include populations in its training
+data); post hoc.

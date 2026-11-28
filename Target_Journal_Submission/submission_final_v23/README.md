@@ -5,7 +5,7 @@
 | File | What |
 |---|---|
 | `manuscript_v23.md` / `.docx` | Main text (~2,030 words, title to conclusion), 3 figures + 2 supporting figures, 34 references, figure legends, statements |
-| `supporting_information_v23.docx` (upload this; it includes the tables) — sources `supporting_information_v23.md` + `si_tables_v16.md` | SI S1–S7 (methods, plans and deviations, failed attempts, GMHI audit), Tables S1–S27 |
+| `supporting_information_v23.docx` (upload this; it includes the tables) — sources `supporting_information_v23.md` + `si_tables_v16.md` | SI S1–S9 (methods, plans and deviations, failed attempts, GMHI audit), Tables S1–S27 |
 | `figures/` | Figure 1–3, Figures S1–S2, graphical abstract v23 (PDF vector + PNG 300 dpi) |
 | `highlights.md` | 3 highlights |
 | `SUBMISSION_REPORT.md` | What improved, comparison with published iMeta papers, acceptance assessment |

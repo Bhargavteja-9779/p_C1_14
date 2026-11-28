@@ -1,6 +1,6 @@
 # Supporting Information
 
-Reference numbers [n] refer to the main-text reference list. Supporting Figures S1 and S2 are supplied as separate files.
+Reference numbers [n] refer to the main-text reference list. Supporting Figures S1–S3 are supplied as separate files.
 All tables are in the Supporting Tables file (Tables S1–S25; Tables S26–S27 are in S7 below; numbered in order of first citation in the main text or here), generated from result files. Code paths are relative to
 `Target_Journal_Submission/code/`. Every confirmatory analysis followed an analysis plan committed to git before it was
 run (S5); everything else is labelled post hoc or exploratory.
@@ -258,6 +258,7 @@ v4:
 | v6/protocol_v6.md | GMWI2 audit G1–G4 | G1, G2, G4 supported; G3 falsified |
 | v6/protocol_v6b.md | case-mix retraining B1–B4 | B1 and B4 (logit scale) supported; B2 supported on the point estimate only (CI 41–149% includes values below the criterion); B3 falsified |
 | v6/protocol_v6c.md | balancing the 5 disease tests C1–C3 | written before running but committed together with its results, so treated as POST HOC; C1 logit-scale only (not on the FPR scale); C2 and C3 failed; C1–C3 uninterpretable because the implementation deviated from the plan (S6.6) |
+| v9/protocol_v9.md | MHI-A audit, Q1, H1–H3 | Q1 passed; H1 supported (I² 0.92); H2 supported (26/36 outside the band, Holm P = 2 × 10⁻¹⁰); H3 not supported (East Asian 0.10 vs 0.05, P = 0.22) |
 | v8/protocol_v8.md | atlas-informed burn-in (median shift), H1–H2 | H1 falsified (14/28 classifiers; error +26%); H2 not supported |
 | v8/protocol_v8b.md | atlas-informed burn-in (90th-percentile shift), H1b–H2b | H1b falsified (13/28; error −1%, 95% CI −10% to +10%); H2b not supported; idea abandoned |
 
@@ -493,4 +494,29 @@ classifier. The order-statistic rule (OS) at N = 100 reproduces the main-text re
   So the error lives in the local tail, which neither a location shift nor other populations recover.
 - Limits: healthy-only burn-in; the prior comes from the same resource and pipeline; two variants were tried, and both
   are reported (state/variants_tried.csv).
+
+## S9. Audit of a third released index trained on independent data: MHI-A (plan v9)
+Plan `code/experiments/atlas/v9/protocol_v9.md` was committed before any MHI-A value was computed (code `v9/run_v9.py`;
+figure `v9/make_fig_mhia_v23.py`). MHI-A (Blount et al. 2022, main-text ref. 23) = (Bacteroidia + Clostridia) /
+(Gammaproteobacteria + Bacilli), class-level relative abundance; healthy-like above 7.2. It was developed on a US trial of
+recurrent *C. difficile* infection and validated on HMP (16S), Scandinavian PopCol adults and FMT donors, with no overlap
+with the GMWI2/GMHI training collections. Its developers used a proprietary 16S/shotgun pipeline; we used MetaPhlAn3
+class rows from curatedMetagenomicData. Reference rate α = 0.06 (94% of PopCol adults above 7.2); band 0.03–0.09.
+
+- **Q1 (passed).** The four class rows exist in all 59 study files (8,210 samples). 111 samples had a zero denominator
+  (counted as healthy-like); none had 0/0.
+- **Overall.** Strict set: 6.9% flagged (6,525 people, 36 populations); full set 7.5% (8,160, 55).
+- **H1 heterogeneity (supported).** I² 0.92 (τ 1.04); share flagged 0%–55% by population; 95% prediction
+  interval 0.01–0.42. Full set: I² 0.91.
+- **H2 band (supported).** 26/36 populations outside 0.03–0.09 (11 below, 15 above), against 26% expected from
+  sampling noise; one-sided exact Poisson-binomial P = 9.4e-11, Holm 1.9e-10. Full set: 38/55.
+- **H3 East Asian (not supported).** Median 0.10 in 8 East Asian populations vs 0.05 in 28 others; one-sided
+  Mann–Whitney P = 0.22.
+- **Secondary (post hoc reading).** Highest rates: rural Madagascar (PasolliE_2019, 55%) and Cameroon (LokmerA_2019,
+  38%); HMP_2012 (USA) 1%. Non-westernised vs westernised populations: median 0.11 vs 0.06
+  (two-sided P = 0.13). Across the 36 populations, MHI-A and GMWI2 shares flagged were unrelated (Spearman
+  ρ = -0.13, P = 0.45).
+- **Limits.** MHI-A targets post-antibiotic dysbiosis, not general disease; class-level MetaPhlAn3 abundances may differ
+  from the developers' pipeline (the overall rate of 6.9% is close to their 6%); HMP subjects were among its validation
+  cohorts (16S data).
 
