@@ -14,3 +14,5 @@ v4-3,2026-11-24,4,BURN under within-site non-random splits (H-NX1),ALL (pre-stat
 v4-4,2026-11-24,4,BURN from neighbouring cohort same country (H-NX2),ALL (pre-stated P4),fails as predicted (P(FPR>.15)=0.30) -> SUPPORTED,Target_Journal_Submission/code/experiments/atlas/v4/results/summary_v4.json
 v4-5,2026-11-24,4,Country-matched external reference (A5 as specified),ALL,22-58% of populations in band vs 100% for local controls,Target_Journal_Submission/code/experiments/atlas/v4/results/hypotheses_v4.csv
 v5-1,2026-11-24,5,GSP: penalise/drop taxa by healthy between-population ICC (cross-fitted),DEV,no consistent reduction of FPR spread; drop-half helps IBD/T2D LASSO but costs AUROC; DEAD END,Target_Journal_Submission/code/experiments/atlas/v5/results/dev_gsp.csv
+2026-11-28,v8,EB shrinkage of local median shift toward atlas prior (N=20 burn-in),falsified (H1: 14/28; -26%),plan v8
+2026-11-28,v8b,EB shrinkage of local q90 shift toward atlas prior (N=20 burn-in),pending,plan v8b

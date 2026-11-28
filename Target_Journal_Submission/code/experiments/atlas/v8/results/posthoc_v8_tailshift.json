@@ -1,0 +1,9 @@
+{
+ "pairs": 1478,
+ "spearman_d50_d90": 0.7498945677468671,
+ "r2_d90_on_d50_within_classifier": 0.7058753434407835,
+ "median_ratio_spread_pop_over_train": 0.8602772495946913,
+ "share_spread_ratio_outside_08_125": 0.6373477672530447,
+ "mean_abs_err_training_cut": 0.12808861595552648,
+ "mean_abs_err_location_cut_all_people": 0.07043768800722791
+}
