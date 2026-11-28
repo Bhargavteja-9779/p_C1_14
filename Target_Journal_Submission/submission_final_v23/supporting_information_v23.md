@@ -357,7 +357,8 @@ run_v6c.py's weights() first gives each country × label cell equal weight and t
 count, so a few samples from small countries dominate (e.g. five Canadian samples carry most of the CRC training weight).
 This does not match protocol_v6c.md; the v6c balanced arm is uninterpretable and is not used in the main text.
 In the within-country variant, countries with only one label (e.g. NLD, ISR) keep their original weight.
-Note: rerunning run_v6c.py gives slightly different numbers (τ difference −0.147 vs −0.143) because liblinear was not
+Note: run_v6b.py uses the same unseeded solver; a fresh-clone rerun changed its outputs only from the fourth decimal
+on (no reported number changes). Note: rerunning run_v6c.py gives slightly different numbers (τ difference −0.147 vs −0.143) because liblinear was not
 seeded; the committed result files are the reported ones.
 
 ### S6.7 Corrections to two cluster bootstraps

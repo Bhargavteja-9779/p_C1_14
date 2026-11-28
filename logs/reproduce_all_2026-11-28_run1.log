@@ -1,0 +1,159 @@
+commit aa4612ff3f69a776246899f30fa322f39ea4ade3
+python Python 3.13.18
+start 2026-11-28T22:34:55Z
+ran v4/dedup.py (16 s)
+ran v4/deploy_v4.py (457 s)
+ran v4/summarise_v4.py (8 s)
+ran v5/atlas_v5.py (67 s)
+ran v5/analyse_v5.py (9 s)
+ran v5/verify_power_v5.py (1 s)
+ran v5/explore_v5.py (8 s)
+ran v5/replicate_v5.py (6 s)
+ran v5/genus_axis_v5.py (5 s)
+ran v5/h4_cluster_ci_v11.py (2 s)
+ran v5/h2_sampling_v13.py (0 s)
+ran v5/numbers_v11.py (2 s)
+ran v5/posthoc_r17_numbers.py (0 s)
+ran v5/posthoc_r18_checks.py (1 s)
+ran v5/posthoc_r19_foldmodel.py (125 s)
+ran v5/posthoc_r19_numbers.py (1 s)
+ran v5/posthoc_r20_perfold.py (122 s)
+ran v5/posthoc_r20_numbers.py (1 s)
+ran v6/run_gmwi2.py (8 s)
+ran v6/posthoc_published_scores.py (1 s)
+ran v6/posthoc_eastasia.py (3 s)
+ran v6/posthoc_casemix.py (2 s)
+ran v6/run_v6b.py (20 s)
+ran v6/analyse_v6b.py (166 s)
+ran v6/posthoc_v6b_within.py (247 s)
+ran v6/posthoc_v6b_withincountry.py (80 s)
+ran v6/run_v6c.py (14 s)
+ran v6/corrected_boot_v13.py (85 s)
+ran v6/holm_v6_v13.py (0 s)
+ran v6/counts_v12.py (1 s)
+ran v6/numbers_v14.py (0 s)
+ran v6/posthoc_eastasia_strict_v15.py (1 s)
+ran v7/run_gmhi.py (13 s)
+ran v7/posthoc_gmhi_matching.py (3 s)
+ran v7/posthoc_gmhi_names.py (8 s)
+ran v7/posthoc_gmhi_gmwi2_overlap.py (2 s)
+ran v7/posthoc_r16_sensitivity.py (4 s)
+end runs 2026-11-28T22:59:44Z
+same      v4 atlas_coefs_v4.csv
+same      v4 atlas_perpop_v4.csv
+same      v4 atlas_rows_v4.csv.gz
+same      v4 control_augmentation_v4.csv
+same      v4 counts_v4.json
+same      v4 covariates_v4.csv
+same      v4 dedup095_sensitivity.json
+same      v4 deploy_v4_cc.csv.gz
+same      v4 deploy_v4_cc_summary.csv
+same      v4 deploy_v4_healthy.csv.gz
+same      v4 deploy_v4_units.csv
+same      v4 dropped_studies.txt
+same      v4 duplicates.csv
+same      v4 excluded_samples.txt
+same      v4 ga_inband.json
+same      v4 h2h_v4.json
+same      v4 heterogeneity_v4.csv
+same      v4 holm_v4.csv
+same      v4 holm_v5.csv
+same      v4 holm_v6.csv
+same      v4 hypotheses_v4.csv
+same      v4 neardup_check.csv
+same      v4 ppv_v4.csv
+same      v4 r3_a5_fair.csv
+same      v4 r3_posthoc.json
+same      v4 r6_posthoc.json
+same      v4 r7_per1000.csv
+same      v4 summary_v4.json
+same      v4 summary_v4_table.csv
+same      v4 taxa_shift_v4.csv
+same      v4 taxa_top_v4.csv
+same      v5 atlas_rows_v5.csv.gz
+same      v5 coefs_v5.csv
+MISSING   v5 dev_gsp.csv
+same      v5 explore_v5.json
+same      v5 explore_v5_units.csv
+same      v5 genus_axis_v5.csv
+same      v5 genus_axis_v5.json
+same      v5 h2_sampling_v13.json
+same      v5 h4_cluster_ci_v11.json
+same      v5 numbers_v11.json
+MISSING   v5 numbers_v11_alt_trusting.json
+same      v5 posthoc_r17_numbers.json
+same      v5 posthoc_r18_checks.json
+same      v5 posthoc_r19_foldmodel.json
+same      v5 posthoc_r19_foldmodel_perpop.csv
+same      v5 posthoc_r19_numbers.json
+same      v5 posthoc_r20_numbers.json
+same      v5 posthoc_r20_perfold.json
+same      v5 posthoc_r20_perfold_perpop.csv
+MISSING   v5 replicate_v5_alt_trusting.json
+MISSING   v5 replicate_v5_units_alt_trusting.csv
+same      v5 replication_v5.json
+same      v5 replication_v5_index.csv
+same      v5 replication_v5_units.csv
+same      v5 tests_v5.csv
+MISSING   v5 training_cohorts_v5.json
+same      v5 v5_h4_units.csv
+same      v5 v5_het_full.csv
+same      v5 v5_het_strict.csv
+same      v5 v5_perpop_full.csv
+same      v5 v5_perpop_strict.csv
+same      v5 v5_popindex_full_lasso.csv
+same      v5 v5_popindex_full_rf.csv
+same      v5 v5_popindex_strict_lasso.csv
+same      v5 v5_popindex_strict_rf.csv
+same      v5 v5_recurrent_taxa.csv
+same      v5 v5_summary.json
+same      v5 v5_top_taxa.csv
+same      v5 verify_power_v5.csv
+same      v5 verify_power_v5.json
+DIFFERENT v6 corrected_boot_v13.json
+same      v6 counts_v12.json
+same      v6 gmwi2_casemix.json
+same      v6 gmwi2_eastasia.json
+same      v6 gmwi2_eastasia_taxa.csv
+same      v6 gmwi2_g4_units.csv
+same      v6 gmwi2_perpop_full.csv
+same      v6 gmwi2_perpop_strict.csv
+same      v6 gmwi2_published_training.json
+same      v6 gmwi2_published_training_perstudy.csv
+same      v6 gmwi2_results.json
+same      v6 gmwi2_rows.csv.gz
+same      v6 holm_v6_v13.json
+same      v6 numbers_v14.json
+same      v6 posthoc_eastasia_strict_v15.json
+DIFFERENT v6 posthoc_v6b_withincountry.json
+DIFFERENT v6 v6b_loso_scores.csv.gz
+DIFFERENT v6 v6b_perstudy_balanced.csv
+DIFFERENT v6 v6b_perstudy_naive.csv
+DIFFERENT v6 v6b_results.json
+DIFFERENT v6 v6b_within_study_auroc.json
+DIFFERENT v6 v6b_withincountry_scores.csv.gz
+DIFFERENT v6 v6c_results.json
+DIFFERENT v6 v6c_rows.csv
+MISSING   v7 README.md
+same      v7 gmhi_dev_perstudy.csv
+same      v7 gmhi_dev_perstudy_overlap.csv
+same      v7 gmhi_h6_units.csv
+same      v7 gmhi_perpop_full.csv
+same      v7 gmhi_perpop_strict.csv
+same      v7 gmhi_profiler_shift_perstudy.csv
+same      v7 gmhi_results.json
+same      v7 gmhi_rows.csv.gz
+same      v7 gmhi_vs_gmwi2_strict.csv
+same      v7 posthoc_gmhi_gmwi2_overlap.json
+same      v7 posthoc_gmhi_matching.json
+same      v7 posthoc_gmhi_names.json
+same      v7 posthoc_r16_sensitivity.json
+files compared: 109; differing or missing: 16
+
+
+figure1_atlas.png                IDENTICAL  (v5/make_fig_atlas_v21.py -> figures_v21/figure1_atlas.png)
+figure2_published_test.png       DIFFERENT  (v6/make_fig_gmwi2_v21.py -> figures_v21/figure2_published_test.png)
+figure3_site.png                 IDENTICAL  (v5/make_fig_site_v22.py -> figures_v22/figure3_site.png)
+figureS1_site_methods.png        IDENTICAL  (v5/make_fig_site_v22.py -> figures_v22/figureS1_site_methods.png)
+figureS2_gmhi.png                IDENTICAL  (v7/make_fig_gmhi_v17.py -> figures_v17/figureS2_gmhi.png)
+graphical_abstract_v22.png       IDENTICAL  (make_graphical_abstract_v22.py -> graphical_abstract/graphical_abstract_v22.png)

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Rebuild every figure in the v22 submission package from its script and compare pixel by pixel with the package
-PNG. usage: python scripts/check_figures_v22.py  (writes logs/check_figures_v22.txt)"""
+PNG. usage: python scripts/check_figures_v23.py  (writes logs/check_figures_v22.txt)"""
 import os, subprocess, sys, numpy as np
 from PIL import Image
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = os.path.join(R, "Target_Journal_Submission/code/experiments/atlas")
-M = os.path.join(R, "Target_Journal_Submission/manuscript"); P = os.path.join(R, "Target_Journal_Submission/submission_final_v22/figures")
+M = os.path.join(R, "Target_Journal_Submission/manuscript"); P = os.path.join(R, "Target_Journal_Submission/submission_final_v23/figures")
 jobs = [("v5/make_fig_atlas_v21.py", "figures_v21/figure1_atlas.png", "figure1_atlas.png"),
         ("v6/make_fig_gmwi2_v21.py", "figures_v21/figure2_published_test.png", "figure2_published_test.png"),
         ("v5/make_fig_site_v22.py", "figures_v22/figure3_site.png", "figure3_site.png"),
@@ -19,4 +19,4 @@ for script, built, pkg in jobs:
     a = np.asarray(Image.open(os.path.join(M, built)).convert("RGB")); b = np.asarray(Image.open(os.path.join(P, pkg)).convert("RGB"))
     same = a.shape == b.shape and int(np.abs(a.astype(int) - b.astype(int)).max()) == 0; ok &= same
     out.append(f"{pkg:32s} {'IDENTICAL' if same else 'DIFFERENT'}  ({script} -> {built})")
-open(os.path.join(R, "logs/check_figures_v22.txt"), "w").write("\n".join(out) + "\n"); print("\n".join(out)); sys.exit(0 if ok else 1)
+open(os.path.join(R, "logs/check_figures_v23.txt"), "w").write("\n".join(out) + "\n"); print("\n".join(out)); sys.exit(0 if ok else 1)
