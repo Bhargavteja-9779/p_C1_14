@@ -1,4 +1,4 @@
-# Reproducing the submitted manuscript (v22; package `Target_Journal_Submission/submission_final_v22/`) (FPR atlas, GMWI2 audit, site burn-in, fprcal)
+# Reproducing the submitted manuscript (v23; package `Target_Journal_Submission/submission_final_v23/`) (FPR atlas, GMWI2 audit, site burn-in, fprcal)
 
 Everything runs on CPU (4 cores used where parallel); no GPU. Paths below are relative to the repository root unless a
 step says `cd`. Result scripts write to their own `results/` folder; several refuse to run if their output already
@@ -84,6 +84,10 @@ python posthoc_r19_foldmodel.py && python posthoc_r19_numbers.py   # mean-logit 
 python posthoc_r20_perfold.py && python posthoc_r20_numbers.py    # per-fold flag check (S2.3), ~25 min
 ```
 `v7/results/README.md` lists which v7 output fields are superseded.
+Atlas-informed burn-in (plans v8 and v8b, both failed; SI S8):
+```bash
+cd ../v8 && python run_v8.py && python run_v8b.py && python posthoc_v8_tailshift.py && python posthoc_v8_numbers.py
+```
 Run times: not logged (each minutes on CPU). Inputs from Chang et al. 2024 are in `v6/inputs/` (see `SOURCE.md`).
 
 ## 5. Figures (12 s)
@@ -110,7 +114,7 @@ python Target_Journal_Submission/manuscript/source_data_v16/rebuild_figures.py  
 
 ```bash
 A=Target_Journal_Submission/code/experiments/atlas
-python scripts/audit_numbers.py Target_Journal_Submission/submission_final_v22/manuscript_v22.md \
+python scripts/audit_numbers.py Target_Journal_Submission/submission_final_v23/manuscript_v23.md \
   $A/v4/results $A/results $A/v5/results $A/v6/results $A/v7/results $A/v3 Target_Journal_Submission/journal_selection
 ```
 Last recorded result: `logs/audit_manuscript_v22.md.txt` (0 unmatched). The check is lenient: a number passes if any
