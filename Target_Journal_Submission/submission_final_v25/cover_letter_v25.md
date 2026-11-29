@@ -1,5 +1,3 @@
-# Cover letter
-
 29 November 2026
 
 To the Editors, *iMeta*
@@ -30,7 +28,7 @@ we believe are new:
 - **The error lives in the local tail, so only local data fix it.** Populations reshape the upper tail of the score
   distribution, so borrowed cut-offs and two pre-specified attempts to let the atlas stand in for local data failed.
   A known order-statistic rule on 100 unlabelled local people cut the error by 62% within sites (retrospective; it
-  fails across sites and costs sensitivity). We release the atlas and these procedures as a tested Python tool (fprcal).
+  fails across sites and costs sensitivity). The atlas and these procedures are implemented in a tested Python tool (fprcal), available on request.
 
 We believe the work suits *iMeta*'s readership in microbiome data science and translation: it changes what benchmark
 papers should report (the false-positive rate per held-out population, next to AUROC), what developers should check
@@ -47,6 +45,9 @@ approved the submission. The authors declare no competing interests, and the wor
 Sincerely,
 
 Ragavan K (corresponding author), on behalf of P. N. Bhargav Teja
+
 School of Computer Science and Engineering
+
 Vellore Institute of Technology, Vellore-632014, Tamil Nadu, India
+
 E-mail: ragavan.k@vit.ac.in
