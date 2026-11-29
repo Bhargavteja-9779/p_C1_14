@@ -1,0 +1,13 @@
+Where each file goes in the iMeta submission form
+
+Main Manuscript (required) ............ 01_Main_Manuscript.docx
+Conflict of Interest (required) ....... tick "None of the authors have a conflict of interest to disclose"
+                                        (no file needed; the statement is in the manuscript)
+Figure (upload 3, in order) ........... 02_Figure1.png, 02_Figure2.png, 02_Figure3.png
+Supplementary Material for Review ..... 03_Supporting_Information.docx (text, Tables S1-S27, Figures S1-S3)
+Cover letter / Comments ............... 04_Cover_Letter.docx
+Graphical Abstract Text ............... 05_Graphical_Abstract_Text.docx (49 words)
+Graphical Abstract Image .............. 06_Graphical_Abstract_Image.png
+
+Not needed: Table (tables are in the manuscript/SI), Additional File for Review but Not for Publication,
+Supplementary Material Not for Review.

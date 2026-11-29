@@ -1,7 +1,7 @@
 # Supporting Information
 
-Reference numbers [n] refer to the main-text reference list. Supporting Figures S1–S3 are supplied as separate files.
-All tables are in the Supporting Tables file (Tables S1–S25; Tables S26–S27 are in S7 below; numbered in order of first citation in the main text or here), generated from result files. Code is available from the corresponding author on request. Every confirmatory analysis
+Reference numbers [n] refer to the main-text reference list. Supporting Figures S1–S3 and their legends are at the end of this document.
+Tables S1–S25 follow the text of this document (Tables S26–S27 are in S7; numbered in order of first citation in the main text or here), generated from result files. Code is available from the corresponding author on request. Every confirmatory analysis
 followed an analysis plan committed to version control before it was run (S5); everything else is labelled post hoc or
 exploratory.
 
