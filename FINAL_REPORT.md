@@ -1,8 +1,8 @@
-# FINAL REPORT — status 2026-11-28
+# FINAL REPORT — status 2026-11-29
 
-**Status: submission package v22 ready, pending author-only items.** Branch `claude/bold-clarke-qsp9pf`.
-Package: `Target_Journal_Submission/submission_final_v22/` (manuscript and SI as md + docx, 3 figures, 2 supporting
-figures, graphical abstract, highlights, cover letter, SUBMISSION_REPORT.md). Earlier reports (v10, v17) are superseded.
+**Status: submission package v24 ready, pending author-only items.** Branch `claude/bold-clarke-qsp9pf`.
+Package: `Target_Journal_Submission/submission_final_v24/` (manuscript and SI as md + docx, 3 figures, 2 supporting
+figures, graphical abstract, highlights, cover letter, SUBMISSION_REPORT.md). Earlier reports (v10, v17, v22) are superseded.
 
 ## The paper in one paragraph
 "Gut-microbiome disease classifiers set for a 10% false-positive rate miss it in most healthy populations" (iMeta,
@@ -26,7 +26,7 @@ sites and costs sensitivity; it is released as `fprcal`.
 | G5 Main result | partial | Within-site burn-in 28/28 classifiers (pre-specified criterion met), clustered CI 51–70%; earlier pooled hypothesis (≥ 50%) missed (48%). |
 | G7 Generalisation | pass, limits stated | 14 diseases × 2 models × 36 (55) populations; two released indices; cross-site failure reported. |
 | G8 Leakage | pass | Global de-duplication (119 samples). |
-| G9 Reproducibility | pass (partial log) | Fresh-clone rerun of the v4 pipeline 30/30 identical; refit of all 28 atlas classifiers reproduces scores to 9e-16; all 6 submitted figures rebuild pixel-identically (`logs/check_figures_v22.txt`). No single logged end-to-end rerun of v5–v7. |
+| G9 Reproducibility | pass | `scripts/reproduce_all.sh`, fresh clone of v24: 117/117 result files identical, manuscript and SI numbers 0 unmatched against regenerated files, 7/7 figures pixel-identical, 19 tool tests (`logs/reproduce_all_2026-11-28_final.log`). |
 | G10 Review | pass | Two consecutive blind three-reviewer panels, all minor revision: r19 (7/8/7) and r20 (7.5/8/7). |
 | G11 Number audit | pass (lenient) | v22: main text 70/70, SI 428/428, cover letter 13/13, highlights 5/5 numbers match result files. |
 
@@ -34,6 +34,12 @@ sites and costs sensitivity; it is released as `fprcal`.
 reviewers. Clarity: 7, 8, 6 against a P75 of 7.25 (r20), and 7 in a blind clarity check of the v22 draft (r21, total
 75/100). Its required items are done in the final v22, which has not been re-scored. Clarity is the one dimension not
 shown to be at P75.
+
+## Latest additions (2026-11-28/29, after "improve more novelty")
+- Plan v8/v8b (atlas-informed burn-in): both falsified and reported; diagnosis gives the tail principle.
+- Plan v9: third released index with independent training data (MHI-A): H1, H2 supported; H3 not.
+- Stricter chance comparisons; Poyet et al. GMHI credit; reframing around three new findings; v6b/v6c seeded.
+- Blind panel r22 on v23: 7/7/7, all minor. v24 answers it and has not been re-scored.
 
 ## This session (2026-11-28)
 v17 → v22 over five blind review rounds (r16–r20). Main changes: clarity rewrite (2,400 → ~2,030 words); a post hoc
@@ -55,7 +61,7 @@ LICENSE for fprcal. Every step is in `reviews/round_19_triage.md`, `round_20_tri
 7. Optional: run DEBIAS-M/MMUPHin (G4), which the sandbox could not install.
 
 ## Where everything is
-- Package: `Target_Journal_Submission/submission_final_v22/`
+- Package: `Target_Journal_Submission/submission_final_v24/`
 - Code: `Target_Journal_Submission/code/` (atlas v4–v7, `tool/` = fprcal); run order in `REPRODUCE.md`
 - Reviews and triage: `Target_Journal_Submission/reviews/`
 - Diary and decisions: `journal/ENTRIES/`, `state/decisions.md`; resume: `HANDOFF.md`

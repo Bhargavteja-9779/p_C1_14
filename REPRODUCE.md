@@ -105,6 +105,8 @@ the v6b/v6c outputs regenerated (v6b changes < 0.5%, no reported number changed;
 `scripts/reproduce_all.sh WORKDIR` clones the pushed branch, moves the v4 deployment and the v5–v8 result folders
 aside, reruns every generator in the order above, compares each regenerated file with the committed copy, runs the
 number audit against the regenerated files, the figure pixel check and the fprcal tests (about 30 min on 4 CPUs).
+Last full run: `logs/reproduce_all_2026-11-28_final.log` (commit db534f1; 117/117 result files identical; manuscript
+75/75 and SI 539/539 numbers match the regenerated files; 7/7 figures pixel-identical; 19 tool tests pass; 35 min).
 
 ## Which script makes which submitted item
 

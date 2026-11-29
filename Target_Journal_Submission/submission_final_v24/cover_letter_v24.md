@@ -38,10 +38,9 @@ papers should report (the false-positive rate per held-out population, next to A
 
 All data are public. Confirmatory analyses followed time-stamped plans committed before they were run; we report the
 hypotheses that failed and label every post hoc analysis. Code, plans, per-person scores, figure source data and the
-tool are available at [GitHub URL; Zenodo DOI]. A logged fresh-clone rerun reproduced the earlier three-disease
-pipeline file for file, a later refit of all 28 atlas classifiers reproduced the atlas scores exactly, and every
-submitted figure rebuilds pixel for pixel from its script. One post hoc analysis gives slightly different numbers on
-rerun because its solver was unseeded (Supporting Information S6).
+tool are available at [GitHub URL; Zenodo DOI]. A single script reruns every analysis from a fresh clone; its logged
+run regenerated all 117 result files identically, every number in the manuscript matched the regenerated results, and
+every submitted figure rebuilt pixel for pixel.
 [Authors: state here that the GMWI2 and GMHI developers were sent the audits and given the opportunity to comment.]
 
 This manuscript has not been published and is not under consideration elsewhere. All authors approved the submission.

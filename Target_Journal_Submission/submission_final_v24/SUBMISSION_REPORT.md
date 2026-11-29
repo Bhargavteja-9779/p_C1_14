@@ -1,19 +1,21 @@
-# Submission report: manuscript v22 for iMeta (Letter / Short Communication)
+# Submission report: manuscript v24 for iMeta (Letter / Short Communication)
 
 **Title:** Gut-microbiome disease classifiers set for a 10% false-positive rate miss it in most healthy populations
 
 ## 1. What the paper shows
-1. **Atlas.** 28 classifiers (LASSO and random forest, 14 diseases), each with a cut-off set for a 10% false-positive
-   rate (FPR), scored in 36 groups of healthy adults (6,525 people, 20 countries). In 70% of classifier–population
-   pairs the FPR fell outside 5–15%, against about 15% expected by chance; heterogeneity exceeded sampling noise for
-   every classifier (I² median 0.94). A higher AUROC did not mean a smaller spread.
-2. **Robustness to how the cut-off is applied (new in v21–v22).** Scoring with the cross-validation models behind the
-   cut-off keeps the heterogeneity (28/28 classifiers; 65% outside 5–15%) but shrinks the most extreme LASSO values.
-3. **Audits of two released indices.** GMWI2 and GMHI labelled a median of 64% and 67% of healthy people in their own
-   East Asian training studies as non-healthy (12% and 21% elsewhere). They share most training data, so the second is
-   a replication in a second model. Retraining GMWI2 linked the effect to the geographic make-up of the training data.
-4. **Site fix.** A known order-statistic burn-in on 100 unlabelled local people cut the within-site FPR error by 62%
-   (retrospective), failed across sites and costs sensitivity. Released as `fprcal` (19 tests pass).
+1. **Atlas and portability interval.** 28 classifiers (14 diseases), cut-off set for a 10% false-positive rate (FPR),
+   scored in 36 groups of healthy adults (6,525 people, 20 countries). 70% of classifier–population pairs fall outside
+   5–15%, against 25% expected even allowing for cut-off uncertainty (63% vs 18% after centring each classifier on its own
+   pooled FPR). A higher AUROC did not mean a smaller spread. The 95% prediction interval ("portability interval") is
+   proposed as a reportable benchmark number.
+2. **Three released indices.** GMWI2 and GMHI (shared training data) mislabel most healthy people in their own East Asian
+   training studies; retraining links this to training case mix. MHI-A, trained on independent data (plan v9), is
+   calibrated overall (6.9%) but flags 0–55% by population, mostly different populations from GMWI2 (ρ = −0.13).
+3. **Tail principle and local fix.** Populations reshape the upper tail of the score distribution, so borrowed cut-offs
+   and two pre-specified atlas-informed burn-ins (plans v8, v8b) failed. A known order-statistic burn-in on 100 unlabelled
+   local people cut the within-site error by 62% (20 people: 41%). Released as `fprcal`.
+4. **Reproducibility.** One script reruns everything from a fresh clone: 117/117 result files identical, all manuscript
+   numbers match, 7/7 figures pixel-identical.
 
 ## 2. Review history (blind reviewers, 10-point scale; scorecard total /100, benchmark P75 total 69.25)
 
@@ -26,8 +28,9 @@
 | r19 (v20) | 7 minor | 8 minor | 7 minor | 72 / 77 / 73 | fold-model issue found |
 | **r20 (v21)** | **7.5 minor** | **8 minor (no MAJOR)** | **7 minor** | **75 / 78 / 74** | second clean panel in a row |
 | r21 (v22 draft) | — | — | minor (clarity check) | 75 | 4 required wording items, all done in final v22 |
+| r22 (v23: + v8/v8b, MHI-A) | 7 minor | 7 minor | 7 minor | 69 / 72 / 73 | Poyet credit, stricter nulls, reframing; done in v24 |
 
-v22 answers the r20 and r21 items (see `reviews/round_20_triage.md` and `reviews/round_21_triage.md`).
+v24 answers the r22 items (`reviews/round_22_triage.md`); v24 itself has not been re-scored.
 
 ## 3. Against the benchmark (P75 of 12 published iMeta papers on the same 10 dimensions)
 In r20, all three reviewers put 9 of 10 dimensions at or above P75. **Clarity** was scored 7, 8 and 6 against a P75 of

@@ -4,13 +4,13 @@
 **Cycle:** 5 of 12 · **Pivots used:** 1 of 3 · **Phase:** final package v22 (USER_DIRECTIVES rule 3: 9/10 dimensions >= P75; clarity borderline)
 
 ## NEXT ACTION
-Package ready: Target_Journal_Submission/submission_final_v22/ (see FINAL_REPORT.md). G10 met (blind panels r19 7/8/7
-and r20 7.5/8/7, all minor). Only open quality item: clarity scored 7/8/6 vs P75 7.25 in r20; v22 cut main-text
-numerals to 134 but was not re-scored. Optional next step: one blind editor check of v22 for clarity. Open technical
-items (not required): Fig 1A marker overlap, single build entry point, fail-hard on missing studies.
-BLOCKED ON USER (author-only): author list/affiliations, CRediT, COI, funding, AI-use statement (must mention simulated
-review rounds named in plans v6/v7), public repo + Zenodo DOI + tagged fprcal release, right of reply to GMWI2 and GMHI
-developers, suggested reviewers, iMeta guideline check, Poyet 2026 full-text check.
+Package ready: Target_Journal_Submission/submission_final_v24/ (FINAL_REPORT.md). Latest blind panel r22 (on v23):
+7/7/7 minor; v24 answers it (reviews/round_22_triage.md) and is not re-scored. Full fresh-clone reproduction of v24 is
+clean (logs/reproduce_all_2026-11-28_final.log). Optional next: one blind panel on v24. Remaining reviewer wishes
+(not done): run DEBIAS-M/MMUPHin (install blocked earlier), audit released disease classifiers with weights.
+BLOCKED ON USER (author-only): author list/affiliations, CRediT, COI, funding, AI-use statement (mention simulated review
+rounds named in plans v6/v7), public repo + Zenodo DOI + tagged fprcal release, right of reply to GMWI2, GMHI and MHI-A
+developers, suggested reviewers, iMeta guideline check, confirm Poyet 2026 GMHI wording against the Cell version.
 
 ## One-line summary
 - **Journal:** iMeta (Wiley), Short Communication; Letter received→accepted median 33 d / P75 52 d (n=67, verified via PubMed). JIF/quartile Q1 per secondary sources only (JCR not reachable: UNVERIFIED). Fallback: Frontiers in Microbiology (59/79 d).
